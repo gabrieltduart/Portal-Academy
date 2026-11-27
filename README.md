@@ -1,4 +1,3 @@
-```markdown
 # 🎓 Portal Academy
 
 > Plataforma web integrada de gestão escolar, engajamento familiar e acompanhamento socioemocional para a educação básica, equipada com agente conversacional de Inteligência Artificial (**Sofia**).
@@ -68,8 +67,6 @@ Portal-Academy/
     ├── functions/         # Edge Function (sofia-assistant)
     ├── migrations/        # Scripts DDL, políticas RLS e procedures RPC
     └── tests/             # Scripts SQL de verificação de segurança e isolamento
-
-```
 
 ---
 
@@ -142,11 +139,3 @@ Projeto desenvolvido como trabalho acadêmico para o curso de **Ciência da Comp
 * **Gabriel Teixeira Duarte** — [@gabrieltduart](https://github.com/gabrieltduart)
 * **Marcelo Henrique**
 * **Thiago Cauás**
-
-
-
-```
-
-Basta copiar o bloco acima, abrir o arquivo `README.md` direto pelo navegador no seu repositório do GitHub (clicando no ícone de lápis para editar) e colar! Se quiser adicionar os links do GitHub do Marcelo e do Thiago na seção de autores ou incluir prints das telas, é só me passar os links que eu encaixo.
-
-```
