@@ -1,0 +1,75 @@
+.escolaai.academy-login {
+  --background: 0 0% 100%; --foreground: 143 65% 5%;
+  --card: 0 0% 100%; --card-foreground: 143 65% 5%;
+  --primary: 148 100% 17%; --primary-foreground: 0 0% 100%;
+  --muted: 135 12% 97%; --muted-foreground: 140 5% 39%;
+  --accent: 140 36% 95%; --accent-foreground: 143 65% 5%;
+  --border: 140 12% 78%; --input: 140 9% 78%; --ring: 148 100% 17%;
+  --login-detail: 133 61% 47%; --login-wave: 137 48% 89%;
+  --destructive: 0 70% 38%; --destructive-foreground: 0 0% 100%;
+  position: relative; isolation: isolate; min-height: 100svh;
+  background: hsl(var(--background)); color: hsl(var(--foreground));
+  font-family: 'Inter', sans-serif;
+}
+.academy-login :where(h1, h2, p, label, input, button, a) { font-family: inherit; }
+.academy-login-layout { position: relative; z-index: 1; display: grid; gap: 40px; width: 100%; max-width: 1600px; margin: 0 auto; padding: 40px 24px 80px; }
+.academy-login-welcome { min-width: 0; }
+.academy-login-brand { display: flex; align-items: center; gap: 20px; }
+.academy-login-mark { width: 80px; height: 80px; flex-shrink: 0; border-radius: 22px; }
+.academy-login-name { min-width: 0; font-size: 32px; font-weight: 700; line-height: 1.04; letter-spacing: -1px; overflow-wrap: anywhere; }
+.academy-login-name span { display: block; }
+.academy-login-message { margin-top: 40px; }
+.academy-login-message h1 { font-size: clamp(28px, 5.8vw, 42px); font-weight: 700; line-height: 1.13; letter-spacing: -1px; }
+.academy-login-underline { display: block; width: 112px; height: 7px; margin-top: 24px; border-radius: 99px; background: hsl(var(--login-detail)); }
+.academy-login-panel { min-width: 0; }
+.academy-login-card { border: 2px solid hsl(var(--border)); border-radius: 28px; padding: 28px 24px; background: hsl(var(--card)); box-shadow: 0 12px 28px -20px hsl(var(--primary) / .22); }
+.academy-login-card h2 { margin-bottom: 28px; font-size: 32px; font-weight: 700; line-height: 1.2; letter-spacing: -1px; }
+.academy-login-description { margin: -8px 0 24px; font-size: 16px; line-height: 1.6; color: hsl(var(--muted-foreground)); }
+.academy-login-form { display: grid; gap: 24px; }
+.academy-login-form label { font-size: 18px; font-weight: 600; }
+.academy-login-input { min-height: 56px; border-width: 2px; border-radius: 16px; background: hsl(var(--muted)); font-size: 18px; }
+.academy-login-input::placeholder { color: hsl(var(--muted-foreground)); opacity: 1; }
+.academy-login-form input[aria-invalid='true'] { border-color: hsl(var(--destructive)); }
+.academy-login-form [role='alert'] { color: hsl(var(--destructive)); }
+.academy-login-form button[aria-pressed] { top: 50%; transform: translateY(-50%); right: 8px; }
+.academy-login-form button[aria-pressed] svg { width: 26px; height: 26px; }
+.academy-login-submit { min-height: 64px; margin-top: 8px; border-radius: 20px; font-size: 22px; }
+.academy-login-submit svg { width: 26px; height: 26px; }
+.academy-login-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 12px 8px 0; }
+.academy-login-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 8px; font-size: 16px; font-weight: 500; color: hsl(var(--muted-foreground)); }
+.academy-login-link:hover { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 4px; }
+.academy-login-link:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
+.academy-login-link:disabled { opacity: .5; cursor: not-allowed; }
+.academy-school-background { position: absolute; z-index: 0; top: 50%; left: 50%; max-width: 90%; max-height: 76svh; object-fit: contain; transform: translate(-50%, -50%); pointer-events: none; user-select: none; }
+.academy-login-wave { position: absolute; z-index: 0; bottom: 0; left: 0; width: 90%; height: 160px; pointer-events: none; }
+@media (min-width: 640px) {
+  .academy-login-layout { max-width: 760px; padding: 56px 48px 120px; }
+  .academy-login-mark { width: 104px; height: 104px; border-radius: 28px; }
+  .academy-login-name { font-size: 44px; }
+  .academy-login-card { padding: 36px; }
+}
+@media (min-width: 1024px) {
+  .academy-login-layout { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-content: center; align-items: start; gap: 0; min-height: 100svh; max-width: 1600px; padding: 112px 64px 136px; }
+  .academy-login-welcome { padding: 0 32px 0 0; }
+  .academy-login-brand { margin-left: 24px; gap: 24px; }
+  .academy-login-mark { width: 112px; height: 112px; border-radius: 30px; }
+  .academy-login-name { font-size: clamp(44px, 3.7vw, 60px); }
+  .academy-login-message { margin-top: 88px; }
+  .academy-login-message h1 { font-size: clamp(40px, 4.25vw, 68px); line-height: 1.12; letter-spacing: -1.8px; }
+  .academy-login-underline { width: 144px; height: 9px; margin-top: 28px; }
+  .academy-login-panel { position: relative; margin-top: 40px; padding-left: 40px; }
+  .academy-login-panel::before { content: ''; position: absolute; left: 0; top: 32px; bottom: 72px; width: 2px; background: hsl(var(--border)); }
+  .academy-login-card { padding: 40px 36px; border-radius: 30px; }
+  .academy-login-card h2 { font-size: 44px; margin-bottom: 32px; }
+  .academy-login-form label { font-size: 22px; }
+  .academy-login-input { min-height: 64px; font-size: 22px; padding-left: 20px; }
+  .academy-login-submit { min-height: 72px; margin-top: 16px; font-size: 28px; }
+  .academy-login-submit svg { width: 32px; height: 32px; }
+  .academy-login-wave { width: 62%; height: 240px; }
+}
+@media (min-width: 1440px) {
+  .academy-login-layout { padding-left: 80px; padding-right: 80px; }
+  .academy-login-mark { width: 128px; height: 128px; border-radius: 36px; }
+  .academy-login-panel { padding-left: 48px; }
+  .academy-login-card { padding: 40px; }
+}

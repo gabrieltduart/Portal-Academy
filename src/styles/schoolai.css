@@ -1,0 +1,20 @@
+.escolaai { --background: 45 27% 97%; --foreground: 155 12% 11%; --card: 0 0% 100%; --card-foreground: 155 12% 11%; --primary: 153 42% 25%; --primary-foreground: 0 0% 100%; --secondary: 148 26% 85%; --secondary-foreground: 153 42% 20%; --muted: 45 16% 92%; --muted-foreground: 150 6% 35%; --accent: 145 28% 94%; --accent-foreground: 153 42% 20%; --border: 145 13% 86%; --input: 145 13% 80%; --ring: 153 42% 25%; --destructive: 0 65% 40%; --destructive-foreground: 0 0% 100%; --emphasis: 29 80% 36%; --emphasis-soft: 39 80% 94%; --radius: 0.75rem; color: hsl(var(--foreground)); font-size: 16px; }
+.escolaai :where(input,select,textarea) { font-size: 16px; }
+.escolaai ::placeholder { color: hsl(var(--muted-foreground)); opacity: 1; }
+.escolaai ::selection { background: hsl(var(--secondary)); color: hsl(var(--foreground)); }
+/* Zero-specificity component selectors let standard Tailwind v3 utilities override variants. */
+:where(.school-button) { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-primary bg-primary px-5 py-3 text-base font-semibold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50; }
+:where(.school-button-secondary) { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-base font-medium text-foreground transition-transform duration-200 hover:-translate-y-0.5 hover:bg-accent active:translate-y-0 focus-visible:ring-2 focus-visible:ring-ring disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50; }
+:where(.school-nav-link) { @apply inline-flex min-h-11 items-center rounded-lg text-sm font-medium text-muted-foreground transition-opacity duration-200 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring; }
+:where(.school-eyebrow) { @apply flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-primary; }
+:where(.school-card) { @apply rounded-2xl border border-border bg-card p-5 shadow-sm; }
+:where(.school-pill) { @apply inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground; }
+:where(.school-field) { @apply min-h-12 w-full rounded-xl border border-input bg-card px-3 py-2 text-base text-foreground hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50; }
+:where(.school-highlight) { background-image: linear-gradient(transparent 77%, hsl(var(--secondary)) 77%, hsl(var(--secondary)) 96%, transparent 96%); }
+:where(.school-warning) { background: hsl(var(--emphasis-soft)); color: hsl(var(--emphasis)); border: 1px solid hsl(var(--emphasis) / .2); }
+:where(.school-table) { @apply w-full border-collapse text-left text-base; }
+:where(.school-table) th { @apply border-b border-border bg-background px-5 py-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground; }
+:where(.school-table) td { @apply border-b border-border px-5 py-4; }
+:where(.school-table) tr:last-child td { @apply border-b-0; }
+:where(.school-table) tbody tr:hover { @apply bg-accent; }
+@media (prefers-reduced-motion: reduce) { .escolaai *, .escolaai *::before, .escolaai *::after { animation: none !important; transition: none !important; } }

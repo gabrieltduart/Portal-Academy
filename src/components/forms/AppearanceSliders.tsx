@@ -1,0 +1,12 @@
+import { CircleAlert } from "lucide-react";
+import type { UseFormReturn } from "react-hook-form";
+import type { AppearanceFormValues } from "@/types/portalAppearance";
+
+interface Props { form: UseFormReturn<AppearanceFormValues>; values: AppearanceFormValues; disabled: boolean }
+export default function AppearanceSliders({ form, values, disabled }: Props) {
+  return <fieldset disabled={disabled} className="space-y-5 border-t border-border pt-6">
+    <legend className="sr-only">Ajustes do fundo</legend>
+    <div className="space-y-2"><div className="flex justify-between gap-3"><label htmlFor="background-opacity" className="text-base font-semibold">Intensidade da logo</label><output htmlFor="background-opacity" className="text-base font-semibold text-primary">{values.opacity}%</output></div><input id="background-opacity" type="range" min={4} max={18} step={1} {...form.register("opacity", { valueAsNumber: true })} aria-describedby="background-opacity-help" className="h-11 w-full cursor-pointer rounded-lg accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" /><p id="background-opacity-help" className="text-base leading-relaxed text-muted-foreground">Menor intensidade deixa a logo mais transparente e mantém o login legível.</p>{form.formState.errors.opacity && <p role="alert" className="flex gap-2 text-base text-destructive"><CircleAlert size={20} />{form.formState.errors.opacity.message}</p>}</div>
+    <div className="space-y-2"><div className="flex justify-between gap-3"><label htmlFor="background-size" className="text-base font-semibold">Tamanho no fundo</label><output htmlFor="background-size" className="text-base font-semibold text-primary">{values.size}%</output></div><input id="background-size" type="range" min={30} max={85} step={1} {...form.register("size", { valueAsNumber: true })} aria-describedby="background-size-help" className="h-11 w-full cursor-pointer rounded-lg accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50" /><p id="background-size-help" className="text-base leading-relaxed text-muted-foreground">A logo fica centralizada, sem cortes, ocupando esta proporção da largura da tela.</p>{form.formState.errors.size && <p role="alert" className="flex gap-2 text-base text-destructive"><CircleAlert size={20} />{form.formState.errors.size.message}</p>}</div>
+  </fieldset>;
+}

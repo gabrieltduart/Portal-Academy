@@ -1,0 +1,5 @@
+# Sofia is private. Every accepted request validates the user JWT with auth.getUser inside the function.
+# Anonymous keys and demonstration payloads cannot access Sofia; all reads enforce guardian RLS.
+# Gateway verification stays disabled because token validation is handled explicitly in the function.
+[functions.sofia-assistant]
+verify_jwt = false

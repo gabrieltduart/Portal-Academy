@@ -1,0 +1,12 @@
+import { Link } from "react-router-dom";
+import { Bell, LogOut, Pencil, ShieldCheck } from "lucide-react";
+import { toast } from "sonner";
+import { useAuth } from "@/hooks/useAuth";
+import { SCHOOL_ROLE_LABELS } from "@/constants/schoolaiNavigation";
+import type { SchoolNavItem } from "@/constants/schoolaiNavigation";
+import type { SchoolAccess, SchoolView } from "@/types/schoolai";
+interface Props { item: SchoolNavItem; view: SchoolView; accesses: SchoolAccess[]; setSchool: (id: string) => void; search: string }
+export default function SchoolPageHeader({ item, view, accesses, setSchool, search }: Props) {
+  const { logout } = useAuth();
+  return <header className="border-b border-border bg-card px-4 py-5 sm:px-6 xl:px-8"><div className="flex flex-wrap items-center justify-between gap-4"><div><p className="mb-1 flex items-center gap-1.5 text-xs font-medium text-muted-foreground"><ShieldCheck size={14} aria-hidden="true" />{view.demo ? "DEMONSTRAÇÃO" : "ÁREA INTERNA"} / {SCHOOL_ROLE_LABELS[view.role]}</p><h1 className="font-heading text-2xl font-semibold tracking-tight">{item.label}</h1><p className="mt-1 text-base leading-relaxed text-muted-foreground">{item.description}</p>{view.school && <div className="mt-2 flex flex-wrap items-center gap-3"><p className="break-words text-base font-semibold">{view.school.name}</p>{view.role === "admin" && !view.error && item.id !== "escola" && <Link to={`${view.demo ? "/demonstracao" : "/painel"}/escola${search}`} className="school-nav-link gap-2 text-base" aria-label="Alterar nome da escola"><Pencil size={16} aria-hidden="true" />Alterar nome</Link>}</div>}</div><div className="flex items-center gap-3">{accesses.length > 1 && !view.demo && <div className="space-y-1"><label htmlFor="active-school" className="block text-xs font-semibold">Escola ativa</label><select id="active-school" className="school-field max-w-[240px]" value={view.school?.id || ""} onChange={event => setSchool(event.target.value)}>{accesses.map(access => <option value={access.school.id} key={access.school.id}>{access.school.name}</option>)}</select></div>}<Link to={`${view.demo ? "/demonstracao" : "/painel"}/avisos${search}`} className="school-button-secondary h-11 w-11 p-0" aria-label="Consultar comunicados"><Bell size={20} /></Link>{!view.demo && <button type="button" className="school-button-secondary h-11 w-11 p-0 lg:hidden" aria-label="Sair da conta" onClick={() => { void logout().catch((error: Error) => toast.error(error.message)); }}><LogOut size={19} /></button>}</div></div></header>;
+}

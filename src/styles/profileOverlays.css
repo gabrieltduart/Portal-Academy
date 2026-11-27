@@ -1,0 +1,3 @@
+/* Theme tokens are shared with dialogs and the fixed chat; only the page owns viewport height. */
+dialog.escolaai.academy-portal { min-height: 0; }
+.escolaai.academy-portal:not(.min-h-screen):not(dialog) { min-height: 0; background: transparent; }

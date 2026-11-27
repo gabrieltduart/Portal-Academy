@@ -1,0 +1,60 @@
+.escolaai.academy-portal {
+  --background: 224 82% 5%; --foreground: 210 36% 98%;
+  --card: 218 64% 10%; --card-foreground: 210 36% 98%;
+  --popover: 218 64% 10%; --popover-foreground: 210 36% 98%;
+  --primary: 196 100% 55%; --primary-foreground: 224 82% 5%;
+  --secondary: 211 76% 20%; --secondary-foreground: 210 36% 98%;
+  --muted: 219 53% 13%; --muted-foreground: 214 29% 77%;
+  --accent: 214 68% 16%; --accent-foreground: 210 36% 98%;
+  --border: 213 32% 42%; --input: 213 32% 42%; --ring: 196 100% 55%;
+  --destructive: 0 91% 75%; --destructive-foreground: 224 82% 5%;
+  --emphasis: 40 93% 75%; --emphasis-soft: 32 51% 13%;
+  --profile-success: 145 70% 60%; --profile-exam: 40 93% 65%;
+  min-height: 100dvh; background: hsl(var(--background)); color: hsl(var(--foreground));
+}
+.academy-portal .escolaai:not(.academy-login) {
+  --background: inherit; --foreground: inherit; --card: inherit; --card-foreground: inherit;
+  --primary: inherit; --primary-foreground: inherit; --secondary: inherit; --secondary-foreground: inherit;
+  --muted: inherit; --muted-foreground: inherit; --accent: inherit; --accent-foreground: inherit;
+  --border: inherit; --input: inherit; --ring: inherit; --destructive: inherit; --destructive-foreground: inherit;
+  --emphasis: inherit; --emphasis-soft: inherit; color: hsl(var(--foreground));
+}
+.academy-portal .profile-login-preview { --background: 0 0% 100%; --card: 0 0% 100%; --foreground: 143 65% 5%; --primary: 148 100% 17%; --primary-foreground: 0 0% 100%; --muted: 135 12% 97%; --muted-foreground: 140 5% 39%; --border: 140 12% 78%; color: hsl(var(--foreground)); }
+.academy-portal :where(h1,h2,h3,h4) { letter-spacing: -.025em; }
+.academy-portal .school-card { background: hsl(var(--card)); box-shadow: 0 8px 24px -16px hsl(var(--background) / .8); }
+.academy-portal :where(a,button,summary,input,select,textarea):focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
+.academy-portal select option { background: hsl(var(--card)); color: hsl(var(--foreground)); }
+.profile-shortcuts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.profile-shortcut { display: flex; min-height: 128px; flex-direction: column; align-items: center; justify-content: center; gap: 16px; border: 1px solid hsl(var(--border)); border-radius: 24px; padding: 20px 12px; background: hsl(var(--card)); text-align: center; font-size: 16px; font-weight: 600; transition: transform 200ms, opacity 200ms; }
+.profile-shortcut:hover { transform: translateY(-4px); background: hsl(var(--accent)); }
+.profile-shortcut:active { transform: translateY(0); }
+.profile-shortcut svg { color: hsl(var(--primary)); }
+.profile-shortcut-featured { border-color: hsl(var(--primary)); background: hsl(var(--secondary)); }
+.profile-sofia-prompt { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 64px; border: 1px solid hsl(var(--border)); border-radius: 999px; padding: 12px 24px; background: hsl(var(--card)); font-size: 18px; text-align: left; transition: transform 200ms, opacity 200ms; }
+.profile-sofia-prompt:hover { transform: translateY(-2px); background: hsl(var(--accent)); }
+.profile-school-mark { width: 144px; height: 144px; object-fit: contain; border-radius: 24px; }
+.profile-school-title { font-size: clamp(24px,3.2vw,40px); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.profile-bottom-nav { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border: 1px solid hsl(var(--border)); border-bottom: 0; border-radius: 28px 28px 0 0; background: hsl(var(--background) / .98); padding: 8px 8px max(8px,env(safe-area-inset-bottom)); }
+.profile-bottom-nav a { position: relative; display: flex; min-height: 64px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; font-size: 12px; color: hsl(var(--muted-foreground)); }
+.profile-bottom-nav a:hover { background: hsl(var(--accent)); }
+.profile-bottom-nav a[aria-current='page'] { color: hsl(var(--primary)); font-weight: 600; }
+.profile-bottom-nav a[aria-current='page']::after { content: ''; position: absolute; bottom: 2px; width: 40px; height: 3px; border-radius: 4px; background: hsl(var(--primary)); }
+.profile-calendar-day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 44px; min-height: 44px; border-radius: 12px; font-size: 16px; }
+.profile-calendar-day:hover { background: hsl(var(--accent)); }
+.profile-calendar-day[aria-pressed='true'] { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font-weight: 700; }
+.profile-calendar-dot { width: 5px; height: 5px; border-radius: 50%; background: hsl(var(--primary)); }
+.profile-calendar-day[aria-pressed='true'] .profile-calendar-dot { background: hsl(var(--primary-foreground)); }
+@media (min-width: 640px) {
+  .profile-shortcuts { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+  .profile-shortcut { min-height: 144px; font-size: 18px; }
+  .profile-school-mark { width: 176px; height: 176px; }
+  .profile-bottom-nav a { font-size: 16px; min-height: 72px; }
+}
+@media (min-width: 1024px) {
+  .profile-shortcuts { display: flex; }
+  .profile-shortcut { min-width: 0; flex: 1; min-height: 144px; }
+  .profile-shortcut-featured { flex: 1.35; }
+  .profile-sofia-prompt { min-height: 72px; font-size: 22px; }
+  .profile-family-main { max-width: 1240px; margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .academy-portal *, .academy-portal *::before, .academy-portal *::after { transition: none !important; animation: none !important; } }

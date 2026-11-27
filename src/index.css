@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 33% 98%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 215 90% 82%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 160 60% 82%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 220 14% 93%;
+    --muted-foreground: 0 0% 0%;
+    --accent: 221 83% 95%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 0%;
+    --border: 220 13% 89%;
+    --input: 220 13% 89%;
+    --ring: 221 83% 40%;
+    --radius: 0.75rem;
+    --welcome-base: 40 38% 97%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  }
+  .gradient-success {
+    background: linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(var(--card)) 100%);
+  }
+  .gradient-card {
+    background: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--accent)) 100%);
+  }
+  .glass-card {
+    background: hsl(var(--card) / 0.95);
+    border: 1px solid hsl(var(--border));
+  }
+  .sofia-bubble {
+    background: hsl(var(--accent));
+    color: hsl(var(--foreground));
+    border-radius: 18px 18px 18px 4px;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer components {
+  .welcome-page {
+    background-color: hsl(var(--welcome-base));
+  }
+  .welcome-highlight {
+    background-image: linear-gradient(transparent 64%, hsl(var(--secondary)) 64%, hsl(var(--secondary)) 94%, transparent 94%);
+  }
+  .sofia-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-ring bg-primary px-4 py-3 text-base font-semibold text-primary-foreground transition-transform duration-200 hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .sofia-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-base font-medium text-foreground transition-transform duration-200 hover:-translate-y-0.5 hover:bg-accent active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}
+
+/* Smooth transitions */
+.page-enter {
+  animation: fadeInUp 0.3s ease-out;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Progress bar animation */
+@keyframes fillBar {
+  from { width: 0%; }
+  to   { width: var(--target-width); }
+}
+.animate-fill {
+  animation: fillBar 1s ease-out forwards;
+}
+
+/* Sofia typing animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.typing-dot {
+  opacity: 0.7;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Requested black-letter theme, including legacy utility color classes. */
+.academy-readable {
+  color: hsl(var(--foreground));
+}
+.legacy-academy :where(h1, h2, h3, h4, h5, h6, p, span, strong, small, label, a, button, input, textarea, select, li, dt, dd, [class*="text-"]) {
+  color: hsl(var(--foreground)) !important;
+}
+.legacy-academy :where(input, textarea)::placeholder {
+  color: hsl(var(--foreground));
+  opacity: 0.7;
+}
+.academy-readable :where(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+.academy-readable main {
+  min-width: 0;
+}
+@media (max-width: 1023px) {
+  .academy-readable > .flex.min-h-screen {
+    flex-direction: column;
+  }
+  .academy-readable main > .p-8,
+  .academy-readable main > .sticky {
+    padding: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .academy-readable .page-enter,
+  .academy-readable .animate-fill {
+    animation: none;
+  }
+}
